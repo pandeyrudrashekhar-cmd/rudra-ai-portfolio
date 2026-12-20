@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
-import Markdown from "react-markdown";
+import { ChatReply } from "./ChatReply";
+import { displayMarkdown, replyText } from "./chatFormat";
 import {
   ArrowRight,
   Mail,
@@ -33,10 +34,6 @@ import { Art } from "./Art";
 import profile from "../../backend/profile.json" with { type: "json" };
 
 const endpoint = import.meta.env.VITE_API_URL?.trim().replace(/\/$/, "");
-const verified = new Set([
-  ...Object.values(profile.links),
-  ...profile.projects.flatMap((p) => [p.live, p.github]),
-]);
 const suggestions = [
   "Which roles fit Rudra?",
   "Why hire Rudra?",
@@ -315,18 +312,24 @@ export function Assistant({
   const [speaking, speak] = useState(-1),
     [notice, status] = useState("");
   const box = useRef<HTMLDivElement>(null),
+    lastQuestion = useRef<HTMLDivElement>(null),
     task = useRef<AbortController | null>(null),
     autoScroll = useRef(true);
   const stopVoice = () => {
     window.speechSynthesis?.cancel();
     speak(-1);
   };
-  const read = (s: string, i: number) => {
+  const responseText = (i: number, withLinks: boolean) => {
+    const body = box.current?.querySelector<HTMLElement>(
+      `[data-reply="${i}"] .replyBody`,
+    );
+    return body ? replyText(body, withLinks) : "";
+  };
+  const read = (i: number) => {
     stopVoice();
     if (speaking === i) return;
-    const phrase = new SpeechSynthesisUtterance(
-      s.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*#]/g, ""),
-    );
+    const s = responseText(i, false);
+    const phrase = new SpeechSynthesisUtterance(s);
     phrase.lang = /[\u0900-\u097F]/.test(s) ? "hi-IN" : "en-IN";
     phrase.onend = phrase.onerror = () => speak(-1);
     speak(i);
@@ -370,7 +373,10 @@ export function Assistant({
       update(full, "Groq");
     } catch {
       if (controller.signal.aborted && !timedOut) {
-        update(partial || "Response stopped.", "Stopped");
+        update(
+          displayMarkdown(partial, true) || "Response stopped.",
+          "Stopped",
+        );
         return;
       }
       if (endpoint)
@@ -396,8 +402,19 @@ export function Assistant({
           sessionStorage.setItem("chat", JSON.stringify(messages));
         else sessionStorage.removeItem("chat");
       } catch {}
-    if (autoScroll.current && box.current)
-      box.current.scrollTop = box.current.scrollHeight;
+    // Keep the start of a long reply in view, even when cards and shortcuts
+    // appear after streaming. A visitor can still scroll through it freely.
+    const panel = box.current;
+    if (autoScroll.current && panel && tab === "chat") {
+      const question = lastQuestion.current;
+      const top = question
+        ? question.getBoundingClientRect().top -
+          panel.getBoundingClientRect().top +
+          panel.scrollTop -
+          16
+        : 0;
+      panel.scrollTop = Math.min(panel.scrollHeight, Math.max(0, top));
+    }
   }, [messages, busy, tab]);
   const dismiss = () => close(messages.length > (busy ? 2 : 0));
   const last = messages.at(-1);
@@ -526,11 +543,15 @@ export function Assistant({
           )}
           {messages.map((m, i) =>
             m.role === "user" ? (
-              <div className="bubble" key={i}>
+              <div
+                className="bubble"
+                key={i}
+                ref={i === messages.length - 2 ? lastQuestion : undefined}
+              >
                 {m.content}
               </div>
             ) : (
-              <div className="response" key={i}>
+              <div className="response" data-reply={i} key={i}>
                 <div className="byline">
                   <Sparkles size={16} />
                   Rudra AI{" "}
@@ -538,28 +559,10 @@ export function Assistant({
                     {m.source === "Profile" ? "Local profile" : m.source}
                   </small>
                 </div>
-                {m.content ? (
-                  <Markdown
-                    skipHtml
-                    components={{
-                      img: () => null,
-                      a: ({ href, children }) =>
-                        href && verified.has(href) ? (
-                          <a href={href} target="_blank" rel="noreferrer">
-                            {children}
-                          </a>
-                        ) : (
-                          <>{children}</>
-                        ),
-                    }}
-                  >
-                    {m.content}
-                  </Markdown>
-                ) : (
-                  <span role="status" className="typing">
-                    Thinking…
-                  </span>
-                )}
+                <ChatReply
+                  content={m.content}
+                  streaming={busy && i === messages.length - 1}
+                />
                 {m.source &&
                   m.source !== "Stopped" &&
                   profile.projects
@@ -571,14 +574,14 @@ export function Assistant({
                     .map((p) => <Evidence key={p.id} project={p} />)}
                 {m.source && (
                   <div className="actions">
-                    <CopyButton text={m.content} />
+                    <CopyButton text={() => responseText(i, true)} />
                     {"speechSynthesis" in window && (
                       <button
                         className="icon"
                         aria-label={
                           speaking === i ? "Stop reading" : "Read aloud"
                         }
-                        onClick={() => read(m.content, i)}
+                        onClick={() => read(i)}
                       >
                         {speaking === i ? (
                           <Square size={15} />

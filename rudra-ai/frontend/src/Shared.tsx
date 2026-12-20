@@ -1,6 +1,12 @@
 import { useState, useRef, useEffect, type ReactNode } from "react";
 import { Sparkles, Check, Copy, Mic, Square, ArrowUp } from "lucide-react";
-export function CopyButton({ text, label }: { text: string; label?: string }) {
+export function CopyButton({
+  text,
+  label,
+}: {
+  text: string | (() => string);
+  label?: string;
+}) {
   const [state, set] = useState("");
   return (
     <button
@@ -8,11 +14,12 @@ export function CopyButton({ text, label }: { text: string; label?: string }) {
       aria-label={label || "Copy to clipboard"}
       title="Copy"
       onClick={async () => {
+        const value = typeof text === "function" ? text() : text;
         try {
-          await navigator.clipboard.writeText(text);
+          await navigator.clipboard.writeText(value);
           set("Copied");
         } catch {
-          window.prompt("Copy this text", text);
+          window.prompt("Copy this text", value);
         }
         setTimeout(() => set(""), 1700);
       }}

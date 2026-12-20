@@ -276,7 +276,7 @@ function App() {
           <div className="columns">
             <div>
               <p className="lead">
-                I’m studying Computer Science and Technology at B. P. Poddar
+                I’m pursuing a {data.education[0].title} at B. P. Poddar
                 Institute of Management & Technology in Kolkata. I like working
                 across the stack, from the interface people use to the search
                 and retrieval systems behind it.

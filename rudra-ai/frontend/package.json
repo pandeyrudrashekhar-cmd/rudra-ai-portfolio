@@ -16,11 +16,14 @@
   "dependencies": {
     "@fontsource-variable/geist": "^5.2.0",
     "lucide-react": "^0.545.0",
+    "mdast-util-to-string": "^4.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-markdown": "^10.1.0"
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
+    "@types/mdast": "^4.0.4",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "prettier": "^3.6.0",

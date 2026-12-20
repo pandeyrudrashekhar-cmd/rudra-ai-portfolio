@@ -199,29 +199,28 @@ export function matchSkills(jd: string) {
       : null,
   };
 }
-function describe(p: (typeof projects)[number]) {
+function describe(p: (typeof projects)[number], fullStack: boolean) {
   return (
     "**" +
     p.name +
     "** — " +
     p.intro +
     "\n\n" +
-    p.details.join(" ") +
-    "\n\n**Stack:** " +
-    p.stack.join(", ") +
+    p.details.map((detail) => "- " + detail).join("\n") +
+    (fullStack ? "\n\n**Stack** · " : "\n\n**Key technologies** · ") +
+    (fullStack ? p.stack : p.stack.slice(0, 5)).join(", ") +
     ".\n\n[GitHub](" +
     p.github +
     ")" +
     (p.live ? " · [Live demo](" + p.live + ")" : "")
   );
 }
-const findProject = (s: string) =>
-  projects.find((p) =>
-    s
-      .toLowerCase()
-      .replace(/[^a-z]/g, "")
-      .includes(p.name.toLowerCase().replace(/[^a-z]/g, "")),
-  );
+function namedProjects(input: string) {
+  const key = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
+  const query = key(input);
+  return projects.filter((p) => query.includes(key(p.name)));
+}
+const findProject = (s: string) => namedProjects(s)[0];
 export type Role = (typeof profile.roles)[number];
 export const roleById = (id: string) => profile.roles.find((r) => r.id === id);
 export function identifyRole(input: string) {
@@ -247,9 +246,7 @@ export function roleResponse(role: Role) {
     role.evidence +
     "\n\n**Relevant skills** · " +
     matches.join(", ") +
-    ".\n\n**Interview question** · " +
-    role.question +
-    "\n\n[Explore " +
+    ".\n\n[Explore " +
     strongest.name +
     "](" +
     strongest.github +
@@ -299,6 +296,22 @@ export function answer(input: string, history: Message[]) {
       "."
     );
   const role = identifyRole(input);
+  if (
+    /\b(table|tabular)\b/.test(q) &&
+    !/\b(no|without|avoid) (a )?table\b/.test(q)
+  ) {
+    const selected = namedProjects(input);
+    if (selected.length || (/\bprojects?\b/.test(q) && !role)) {
+      return [
+        "| Project | What it does | Key technologies |",
+        "| --- | --- | --- |",
+        ...(selected.length ? selected : projects).map(
+          (p) =>
+            `| **${p.name}** | ${p.intro} | ${p.stack.slice(0, 4).join(", ")} |`,
+        ),
+      ].join("\n");
+    }
+  }
   if (
     /how (can|do) (i|we) (contact|reach|hire)|contact|e-?mail|reach out|linkedin|connect with/.test(
       q,
@@ -424,7 +437,7 @@ export function answer(input: string, history: Message[]) {
         .join(" · ")
     );
   if (/hire|strength|suitable|good fit/.test(q))
-    return "Rudra has built full-stack applications with React, Python and PostgreSQL. **CareerPilot AI** demonstrates user-scoped retrieval and testing. **CraftAI** demonstrates authentication, version history and automated deployment.\n\nUse **Match a job** to check specific skills. Formal employment is not listed.";
+    return "Rudra has built full-stack applications with React, Python and PostgreSQL.\n\n- **CareerPilot AI** retrieves documents for the signed-in user and includes automated tests across the frontend, backend and AI services.\n- **CraftAI** lets users sign in with GitHub, save multiple versions and deploy their sites to Vercel.";
   if (facts.missing.length)
     return (
       facts.missing.map((r) => r.name).join(", ") +
@@ -438,7 +451,13 @@ export function answer(input: string, history: Message[]) {
       project.stack.join(", ") +
       "."
     );
-  if (project) return describe(project);
+  if (project)
+    return describe(
+      project,
+      /tech|tools|stack|libraries|framework|database|language|all skills/.test(
+        q,
+      ),
+    );
   if (/what (is|was) (his |rudra.s )?(name|full name)/.test(q))
     return profile.name;
   if (facts.matched.length)

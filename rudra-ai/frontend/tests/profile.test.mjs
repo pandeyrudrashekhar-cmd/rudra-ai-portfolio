@@ -150,3 +150,26 @@ test("offline contact and recruiter shortcuts", () => {
     /no formal employment/,
   );
 });
+
+test("short recruiter answers use evidence and include details only on request", () => {
+  const role = answer(
+    "Can Rudra be considered for an AI/ML Engineer position?",
+    [],
+  );
+  assert.match(role, /ONNX/);
+  assert.doesNotMatch(role, /Interview question|Gaps|employment/);
+  assert.doesNotMatch(answer("Why hire Rudra?", []), /employment|Gaps/);
+  assert.match(
+    answer("What is his degree?", []),
+    /B.Tech in Computer Science\*\*/,
+  );
+  assert.match(answer("Explain CareerPilot AI", []), /Key technologies/);
+  assert.match(answer("CareerPilot AI full tech stack", []), /pgvector/);
+  assert.doesNotMatch(answer("What are his strongest projects?", []), /\|/);
+  const comparison = answer(
+    "Compare CareerPilot AI and CraftAI in a table",
+    [],
+  );
+  assert.match(comparison, /\| \*\*CraftAI\*\*/);
+  assert.doesNotMatch(comparison, /Price Compare/);
+});

@@ -43,6 +43,12 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.post(message='a'*70000).status_code, 413)
         self.assertEqual(self.client.post('/api/chat', json={}, headers={'Origin': 'https://example.org'}).status_code, 403)
 
+    def test_recruiter_reply_guidance(self):
+        self.assertEqual(main.PROFILE.education[0]['title'], 'B.Tech in Computer Science')
+        self.assertNotIn('Computer Science and Technology', main.SYSTEM)
+        self.assertIn('Use a table only when explicitly requested', main.SYSTEM)
+        self.assertIn('or add a generic Gaps section', main.SYSTEM)
+
     @patch.object(main, 'KEY', 'fake')
     def test_sse_provider(self):
         captured = {}
