@@ -1,0 +1,349 @@
+{
+  "name": "Rudra Shekhar Pandey",
+  "location": "Kolkata, India",
+  "email": "pandeyrudrashekhar@gmail.com",
+  "summary": "Rudra is a Computer Science and Technology undergraduate in Kolkata, graduating in 2027. He builds full-stack applications and AI tools, including a career guidance platform, a website builder and a price comparison tool.",
+  "links": {
+    "GitHub": "https://github.com/pandeyrudrashekhar-cmd",
+    "LinkedIn": "https://linkedin.com/in/rudra-shekhar-pandey-257108298",
+    "LeetCode": "https://leetcode.com/Rudrashekhar16",
+    "GeeksforGeeks": "https://www.geeksforgeeks.org/profile/pandeyrudrashekhar/?tab=activity"
+  },
+  "education": [
+    {
+      "title": "B.Tech in Computer Science and Technology",
+      "school": "B. P. Poddar Institute of Management & Technology, Kolkata",
+      "years": "2023 – 2027",
+      "grade": "7.2/10 CGPA"
+    },
+    {
+      "title": "Class XII",
+      "school": "T.P.S. College, Patna",
+      "years": "2022",
+      "grade": "83.8%"
+    },
+    {
+      "title": "Class X",
+      "school": "D.A.V. Public School, Dumraon",
+      "years": "2020",
+      "grade": "80%"
+    }
+  ],
+  "skills": {
+    "Programming Languages": [
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "SQL"
+    ],
+    "Core Computer Science": [
+      "Data Structures and Algorithms (DSA)",
+      "Object-Oriented Programming (OOP)",
+      "Database Management Systems (DBMS)",
+      "Operating Systems",
+      "Computer Networks"
+    ],
+    "Frontend Development": [
+      "React.js",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+      "Vite",
+      "Responsive Web Development"
+    ],
+    "Backend Development": [
+      "Node.js",
+      "Express.js",
+      "Python",
+      "Flask",
+      "FastAPI",
+      "REST API Development",
+      "API Integration",
+      "JWT Authentication",
+      "OAuth",
+      "GitHub OAuth"
+    ],
+    "Databases & ORM": [
+      "PostgreSQL",
+      "MongoDB",
+      "Supabase",
+      "Prisma ORM",
+      "pgvector",
+      "Database Design",
+      "Vector Databases"
+    ],
+    "AI & Generative AI": [
+      "Artificial Intelligence",
+      "Generative AI",
+      "Large Language Models (LLMs)",
+      "LLM Integration",
+      "Retrieval-Augmented Generation (RAG)",
+      "Semantic Search",
+      "Vector Embeddings",
+      "ONNX",
+      "OpenRouter API",
+      "Groq API",
+      "Mobilerun AI",
+      "AI-powered Automation"
+    ],
+    "Tools & Deployment": [
+      "Git",
+      "GitHub",
+      "Vercel",
+      "Render",
+      "Automated Deployment"
+    ],
+    "Software Engineering": [
+      "Full Stack Development",
+      "Software Development",
+      "Automated Testing",
+      "Debugging",
+      "Problem Solving",
+      "Secure Authentication",
+      "Version Control",
+      "Data Retrieval",
+      "User-Specific Data Access"
+    ]
+  },
+  "projects": [
+    {
+      "id": "career",
+      "name": "CareerPilot AI",
+      "category": "Career guidance",
+      "intro": "A career assistant that grounds its answers in each user’s own documents.",
+      "details": [
+        "The platform keeps résumés and account data separate for each user. The retrieval pipeline turns text into embeddings with ONNX and searches for related passages using pgvector.",
+        "Groq uses that context to answer questions with citations. Automated tests cover the frontend, backend and AI services."
+      ],
+      "stack": [
+        "React.js",
+        "TypeScript",
+        "FastAPI",
+        "PostgreSQL",
+        "Python",
+        "Node.js",
+        "Express.js",
+        "Prisma ORM",
+        "Supabase",
+        "pgvector",
+        "ONNX",
+        "Groq API",
+        "Retrieval-Augmented Generation (RAG)",
+        "Semantic Search",
+        "Vector Embeddings",
+        "LLM Integration",
+        "Automated Testing",
+        "Secure Authentication",
+        "User-Specific Data Access",
+        "Data Retrieval",
+        "Full Stack Development",
+        "Vector Databases",
+        "Generative AI",
+        "Artificial Intelligence",
+        "Large Language Models (LLMs)",
+        "API Integration"
+      ],
+      "github": "https://github.com/pandeyrudrashekhar-cmd/careerpilot-ai",
+      "live": "https://careerpilot-ai-vercel.vercel.app/",
+      "interview": "How did you ensure a retrieval query could only access the signed-in user’s documents?"
+    },
+    {
+      "id": "craft",
+      "name": "CraftAI",
+      "category": "Website builder",
+      "intro": "A prompt-to-website editor with live previews, version history and deployment to Vercel.",
+      "details": [
+        "A natural-language prompt becomes an editable website. The React editor previews changes while Express REST APIs and PostgreSQL store the project and its previous versions.",
+        "Users can sign in with GitHub OAuth, export a ZIP, connect GitHub and deploy to Vercel. The app also uses JWT authentication."
+      ],
+      "stack": [
+        "React.js",
+        "Node.js",
+        "OpenRouter API",
+        "PostgreSQL",
+        "JavaScript",
+        "Express.js",
+        "Prisma ORM",
+        "JWT Authentication",
+        "OAuth",
+        "GitHub",
+        "Vercel",
+        "Render",
+        "LLM Integration",
+        "REST API Development",
+        "GitHub OAuth",
+        "API Integration",
+        "Automated Deployment",
+        "Full Stack Development",
+        "Generative AI",
+        "Artificial Intelligence",
+        "Large Language Models (LLMs)"
+      ],
+      "github": "https://github.com/pandeyrudrashekhar-cmd/craftai",
+      "live": "https://craftai-tau.vercel.app/",
+      "interview": "How would you restore a previous version of a generated site without losing the current edits?"
+    },
+    {
+      "id": "price",
+      "name": "Price Compare",
+      "category": "Shopping automation",
+      "intro": "A comparison tool that finds the lowest listed price across Amazon, Flipkart and Myntra.",
+      "details": [
+        "Flask REST APIs use Mobilerun AI to automate interactions with shopping apps and retrieve product prices.",
+        "A responsive Vite and Tailwind interface displays the offers side by side and highlights the lowest price."
+      ],
+      "stack": [
+        "Python",
+        "Flask",
+        "Mobilerun AI",
+        "JavaScript",
+        "HTML5",
+        "Vite",
+        "Tailwind CSS",
+        "REST API Development",
+        "AI-powered Automation",
+        "Responsive Web Development",
+        "Data Retrieval",
+        "API Integration",
+        "Artificial Intelligence"
+      ],
+      "github": "https://github.com/pandeyrudrashekhar-cmd/price-compare",
+      "live": null,
+      "interview": "How would you handle a missing product or a failed price lookup on one platform?"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "600+ DSA problems",
+      "detail": "Solved across LeetCode, GeeksforGeeks and Codeforces."
+    },
+    {
+      "title": "AIR 4,571",
+      "detail": "TCS CodeVita 2026. Qualified for Round 1 and Round 2."
+    },
+    {
+      "title": "Hackathon finalist",
+      "detail": "DroidUnDev Sprint 2026, organised by IIT Patna."
+    }
+  ],
+  "experience": [],
+  "certifications": [],
+  "roles": [
+    {
+      "id": "fullstack",
+      "title": "Full Stack Developer",
+      "focus": "From the editor to the database",
+      "evidence": "In CraftAI, Rudra connected a React editor and live preview to Express APIs and PostgreSQL. Users can save versions, sign in with GitHub and deploy their work to Vercel.",
+      "project": "craft",
+      "example_requirements": [
+        "React.js",
+        "JavaScript",
+        "TypeScript",
+        "Node.js",
+        "REST APIs",
+        "PostgreSQL",
+        "Git",
+        "Automated Testing",
+        "Docker"
+      ],
+      "question": "How does an edit travel from the browser to a saved version in CraftAI?"
+    },
+    {
+      "id": "frontend",
+      "title": "Frontend Developer",
+      "focus": "Interactive interfaces",
+      "evidence": "Rudra built the React editor and live preview in CraftAI. For Price Compare, he used Vite and Tailwind CSS to show offers side by side and highlight the lowest price.",
+      "project": "craft",
+      "example_requirements": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "TypeScript",
+        "React.js",
+        "Tailwind CSS",
+        "Responsive Web Development",
+        "Jest"
+      ],
+      "question": "How would you keep a live preview responsive as the user types?"
+    },
+    {
+      "id": "backend",
+      "title": "Backend Developer",
+      "focus": "APIs, identity and data access",
+      "evidence": "Rudra built REST endpoints in Express and Flask. In CareerPilot AI, he isolated each account’s data so document retrieval stays scoped to the signed-in user.",
+      "project": "career",
+      "example_requirements": [
+        "Python",
+        "FastAPI",
+        "Node.js",
+        "Express.js",
+        "REST APIs",
+        "JWT",
+        "PostgreSQL",
+        "Redis",
+        "Docker"
+      ],
+      "question": "Where should an API check ownership before returning private documents?"
+    },
+    {
+      "id": "ai-fullstack",
+      "title": "AI Full Stack Developer",
+      "focus": "AI features in a working application",
+      "evidence": "In CareerPilot AI, Rudra combined a React and TypeScript interface with Python, FastAPI and PostgreSQL. The service retrieves relevant passages using pgvector and provides context for Groq answers with citations.",
+      "project": "career",
+      "example_requirements": [
+        "React.js",
+        "TypeScript",
+        "Python",
+        "FastAPI",
+        "LLM integration",
+        "RAG",
+        "Vector embeddings",
+        "pgvector",
+        "Groq",
+        "LangChain"
+      ],
+      "question": "How would you trace an unsupported answer back to its retrieved context?"
+    },
+    {
+      "id": "aiml",
+      "title": "AI/ML Engineer",
+      "focus": "Applied AI and semantic search",
+      "evidence": "Rudra integrated an ONNX embedding model into CareerPilot AI. The application uses pgvector to retrieve relevant text and passes that context to Groq so answers can cite the user’s documents.",
+      "project": "career",
+      "example_requirements": [
+        "Python",
+        "SQL",
+        "ONNX",
+        "Vector embeddings",
+        "Semantic search",
+        "RAG",
+        "PyTorch",
+        "scikit-learn",
+        "Model training"
+      ],
+      "question": "How would you evaluate whether semantic retrieval returns the right passages?"
+    },
+    {
+      "id": "data",
+      "title": "Data Scientist",
+      "focus": "Data retrieval and comparison",
+      "evidence": "In Price Compare, Rudra used Python and Flask to collect price data from Amazon, Flipkart and Myntra, compare offers and identify the lowest price. He also lists SQL and worked with PostgreSQL on CareerPilot AI and CraftAI.",
+      "project": "price",
+      "example_requirements": [
+        "Python",
+        "SQL",
+        "PostgreSQL",
+        "Data Retrieval",
+        "Pandas",
+        "NumPy",
+        "Statistics",
+        "Data visualization"
+      ],
+      "question": "How would you compare product prices when a platform returns incomplete data?"
+    }
+  ],
+  "domains": ["Machine Learning", "Data Science"]
+}

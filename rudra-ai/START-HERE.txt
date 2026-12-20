@@ -1,0 +1,24 @@
+RUDRA AI   /   Personal portfolio
+================================
+
+1. On Windows, right-click the ZIP and choose Extract All.
+2. Open OPEN-ME.html in Chrome or Edge. No installation needed.
+3. Use the shortcut icons below the portrait. Résumé.pdf opens the public PDF.
+   The top-right Résumé button downloads it. Contact gives email, Gmail
+   and LinkedIn options, plus a copy button for the email address.
+4. Try Explore roles → select a role → Match skills. The initial comparison
+   shows an illustrative list. Edit it to use your own job requirements.
+5. Choose Skills to search across eight groups or copy all 59 unique skills.
+6. Open DEPLOY.md in VS Code for step-by-step GitHub, Vercel and Render instructions.
+
+This preview contains the site and the public PDF. The preview uses simple
+local answers. Live AI needs the Python backend and your own Groq API key.
+Do not paste a key into chat, the frontend, a screenshot or GitHub.
+
+To edit the source, open the entire rudra-ai folder in VS Code. See README.md.
+The preview is a snapshot. After edits, run npm run offline --prefix frontend
+from the root to rebuild it. The deployed site builds from source instead.
+
+Before publishing, check your project links and personal information. The
+public copy includes your email, education and marks. Your phone number is
+not included. Email links open a draft. The visitor sends the message from their own account.

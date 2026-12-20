@@ -1,0 +1,621 @@
+.portrait {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  padding: 3px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    #9deeff,
+    #4876ff 42%,
+    #274ca1 60%,
+    #77f5ff
+  );
+  box-shadow:
+    0 0 0 8px #0a1b3ebf,
+    0 0 0 9px #6aa7ff55,
+    0 0 46px #168bf868;
+}
+.portrait img {
+  border-radius: 50%;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.light .portrait {
+  box-shadow:
+    0 0 0 8px #c8e5ff8f,
+    0 0 0 9px #5892d977,
+    0 0 35px #3e94ff52;
+}
+.dock {
+  background: linear-gradient(
+    112deg,
+    var(--surface),
+    color-mix(in srgb, var(--surface) 80%, var(--wash))
+  );
+  border: 1px solid var(--line);
+  border-radius: 23px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 15px 16px;
+  gap: 8px;
+}
+.dock > a,
+.dock > button {
+  flex-direction: column;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  border-radius: 15px;
+  padding: 8px;
+  color: var(--sub);
+}
+.dock span {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  color: var(--color);
+  background: linear-gradient(
+    146deg,
+    color-mix(in srgb, currentColor 20%, transparent),
+    color-mix(in srgb, currentColor 4%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  transition:
+    transform 0.22s,
+    box-shadow 0.22s;
+}
+.dock svg {
+  width: 24px;
+  height: 24px;
+}
+.dock > :nth-child(1) {
+  --color: #ff878d;
+}
+.dock > :nth-child(2) {
+  --color: #65b5ff;
+}
+.dock > :nth-child(3) {
+  --color: #d3dbf6;
+}
+.dock > :nth-child(4) {
+  --color: #61dfcd;
+}
+.dock > :nth-child(5) {
+  --color: #b39cff;
+}
+.dock > :nth-child(6) {
+  --color: #ffc46d;
+}
+.dock > :nth-child(7) {
+  --color: #68a3ff;
+}
+.light .dock span {
+  color: color-mix(in srgb, var(--color) 57%, #001945);
+}
+.dock > *:hover {
+  color: var(--fg);
+  background: var(--tint);
+}
+.dock > *:hover span {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px color-mix(in srgb, currentColor 12%, transparent);
+}
+#Projects {
+  border: 0;
+  padding-top: 60px;
+}
+.contactCard {
+  text-align: center;
+  position: relative;
+  padding: 34px 40px;
+}
+.contactCard img {
+  width: 86px;
+  border-radius: 50%;
+  border: 2px solid var(--blue);
+  margin-bottom: 10px;
+}
+.contactCard p {
+  margin: 7px 0;
+  font-size: 16px;
+}
+.contactCard .email {
+  font-size: 18px;
+  justify-content: center;
+  gap: 4px;
+  margin: 16px 0;
+}
+.byContact {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 24px;
+  font-size: 14px;
+}
+.aboutLinks,
+.roleactions,
+.chatShortcuts,
+.matchHeading,
+.skillTools,
+.skillTools label,
+.copySkills {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.aboutLinks,
+.chatShortcuts,
+.matchHeading a {
+  color: var(--blue);
+}
+.introLine {
+  margin-top: 14px;
+}
+.rolepanel {
+  display: grid;
+  grid-template-columns: 31% 1fr;
+  gap: 38px;
+  margin-top: 32px;
+  align-items: start;
+}
+.rolelist {
+  display: grid;
+  gap: 8px;
+}
+.rolelist button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 16px 18px;
+  color: var(--sub);
+  font-weight: 500;
+  font-size: 15px;
+  gap: 13px;
+  justify-content: flex-start;
+  text-align: left;
+  border-radius: 13px;
+}
+.rolelist button svg:last-child {
+  margin-left: auto;
+}
+.rolelist button:hover,
+.rolelist button[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--tint);
+  border-color: color-mix(in srgb, var(--blue) 46%, var(--line));
+}
+.roleinfo {
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at top right, var(--glow), transparent 73%),
+    var(--surface);
+  padding: 33px 38px;
+  align-self: stretch;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+}
+.roleinfo small {
+  font-size: 14px;
+  font-weight: 520;
+}
+.roleinfo h3 {
+  margin: 11px 0 14px;
+  font-size: clamp(24px, 2.1vw, 31px);
+}
+.roleinfo p,
+.chatRoles p {
+  line-height: 1.65;
+  font-size: 15px;
+}
+.roleinfo .tags {
+  margin: 20px 0;
+}
+.roleinfo .tags span,
+.skillgrid .tags span {
+  font-size: 13px;
+  color: var(--fg);
+  line-height: 1.4;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 6px 10px;
+}
+.example {
+  color: var(--blue);
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+.roleactions {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  gap: 22px;
+}
+.roleactions .primary {
+  font-size: 14px;
+  padding: 9px 16px;
+}
+.skillgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+.skillgrid article {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.skillgrid h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  margin-bottom: 17px;
+  line-height: 1.32;
+  letter-spacing: -0.024em;
+}
+.skillgrid svg {
+  color: var(--blue);
+}
+.skillTools label {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  gap: 8px;
+  border-radius: 11px;
+  padding: 10px 13px;
+  color: var(--sub);
+}
+.skillTools label:focus-within {
+  border-color: var(--blue);
+}
+.skillTools input {
+  font: inherit;
+  color: var(--fg);
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 160px;
+}
+.skillTools input::placeholder {
+  color: var(--sub);
+}
+.copySkills {
+  gap: 3px;
+  color: var(--sub);
+}
+.chatRoles {
+  padding: 27px;
+  flex: 1;
+}
+.chatRoles > p {
+  margin: 11px 0 24px;
+}
+.chatRoles .rolelist {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.chatRoles .rolelist button {
+  padding: 13px 14px;
+  font-size: 14px;
+  gap: 9px;
+}
+.chatRoleInfo {
+  margin-top: 20px;
+  background: var(--wash);
+  border-radius: 17px;
+  padding: 22px;
+}
+.chatRoleInfo h4 {
+  font-size: 19px;
+  margin: 0 0 10px;
+}
+.chatRoleInfo p {
+  margin-bottom: 18px;
+}
+.chatRoleInfo .roleactions {
+  border-color: var(--border);
+}
+.chatShortcuts {
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+  gap: 12px 18px;
+  font-size: 13px;
+}
+.chatShortcuts:has(+ .chips) {
+  margin-top: 12px;
+}
+.empty ~ .chatShortcuts {
+  justify-content: center;
+}
+.matcher select {
+  width: 100%;
+  font: inherit;
+  font-size: 15px;
+  color: var(--fg);
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px;
+  margin: 8px 0 14px;
+}
+.matcher textarea {
+  height: 17dvh;
+}
+.matchHeading {
+  justify-content: space-between;
+  color: var(--sub);
+  margin-top: 12px;
+  gap: 7px;
+}
+@media (min-width: 831px) and (max-width: 1030px) {
+  nav {
+    gap: 16px;
+    left: 47%;
+  }
+  nav a {
+    font-size: 13px;
+  }
+  .tools {
+    gap: 8px;
+  }
+  .resume {
+    padding: 8px 12px;
+  }
+  .rolepanel {
+    grid-template-columns: 34% 1fr;
+    gap: 18px;
+  }
+  .rolelist button {
+    font-size: 14px;
+    padding: 15px 12px;
+    gap: 9px;
+  }
+  .roleinfo {
+    padding: 24px;
+  }
+}
+@media (max-width: 830px) {
+  .rolepanel {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+  .rolelist {
+    grid-template-columns: 1fr 1fr;
+  }
+  .roleinfo {
+    padding: 23px;
+  }
+  .skillHead {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .skillgrid article {
+    padding: 19px;
+  }
+  .dock {
+    gap: 2px;
+    padding: 10px;
+  }
+  .dock > a,
+  .dock > button {
+    font-size: 13px;
+    padding: 8px 3px;
+  }
+  .dock span {
+    width: 41px;
+    height: 41px;
+  }
+  .dock svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+@media (max-width: 700px) {
+  .hero {
+    padding-bottom: 28px;
+  }
+  .orb {
+    width: min(82vw, 360px);
+    margin: -21px 0 -16px;
+  }
+  .portrait {
+    width: 50%;
+    padding: 2px;
+  }
+  .dock {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 10px 5px;
+    gap: 5px 0;
+  }
+  .dock > a,
+  .dock > button {
+    flex-basis: 25%;
+    padding: 6px 0;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .dock span {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+  .dock svg {
+    width: 20px;
+    height: 20px;
+  }
+  #Projects {
+    padding-top: 39px;
+  }
+  .skillgrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .skillTools {
+    gap: 12px;
+    font-size: 13px;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .skillTools input {
+    width: 124px;
+    font-size: 16px;
+  }
+  .skillTools label {
+    padding: 7px 9px;
+  }
+  .rolepanel {
+    margin-top: 21px;
+  }
+  .rolelist button,
+  .chatRoles .rolelist button {
+    gap: 7px;
+    padding: 11px 9px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .rolelist button svg:last-child {
+    display: none;
+  }
+  .rolelist button svg:first-child {
+    width: 16px;
+  }
+  .roleinfo {
+    padding: 20px;
+  }
+  .roleactions {
+    font-size: 13px;
+    gap: 14px;
+  }
+  .roleactions .primary {
+    width: 100%;
+  }
+  .chatRoles {
+    padding: 19px 15px;
+  }
+  .chatRoles h3 {
+    font-size: 20px;
+  }
+  .chatRoleInfo {
+    padding: 14px;
+  }
+  .chatRoleInfo p,
+  .chatRoles p {
+    font-size: 14px;
+  }
+  .chatRoles .rolelist {
+    gap: 6px;
+  }
+  .contactCard {
+    padding: 30px 13px;
+  }
+  .contactCard .email {
+    font-size: 16px;
+  }
+  .tabs button {
+    flex: auto;
+    gap: 5px;
+  }
+  .tabs {
+    gap: 4px;
+  }
+  .chatShortcuts {
+    gap: 12px;
+    font-size: 12px;
+  }
+  .skillgrid .tags span {
+    font-size: 12px;
+  }
+}
+@media (max-width: 370px) {
+  .tabs button {
+    font-size: 12px;
+  }
+  .dock > a,
+  .dock > button {
+    font-size: 11px;
+  }
+  .contactCard .email {
+    font-size: 14px;
+  }
+  .rolelist button,
+  .chatRoles .rolelist button {
+    font-size: 12px;
+  }
+  .roleactions {
+    font-size: 12px;
+  }
+  .skillTools input {
+    width: 106px;
+  }
+}
+@media print {
+  .chatShortcuts,
+  .chatRoles {
+    display: none !important;
+  }
+}
+@media (min-width: 1040px) and (max-height: 825px) {
+  .hero {
+    padding: 44px 0 48px;
+  }
+  .orb {
+    width: min(55%, 635px);
+    right: -3%;
+    top: 49%;
+  }
+  .dock {
+    padding: 12px 16px;
+  }
+  .bio {
+    margin: 20px 0 25px;
+  }
+  .status {
+    margin-bottom: 19px;
+  }
+}
+@media (min-width: 831px) and (max-height: 750px) {
+  .hero {
+    padding: 34px 0 38px;
+  }
+  h1 {
+    font-size: min(6.26vw, 78px);
+  }
+  .orb {
+    width: min(55%, 590px);
+  }
+  .dock {
+    padding: 9px;
+  }
+}
+@media (max-width: 830px) {
+  .float {
+    padding: 10px 13px;
+    bottom: 14px;
+    font-size: 13px;
+  }
+}
+.copySkills .icon {
+  padding: 0 4px;
+}
+.evidence {
+  overflow-wrap: anywhere;
+}

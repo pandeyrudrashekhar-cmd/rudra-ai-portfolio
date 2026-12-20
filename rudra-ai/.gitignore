@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+node_modules/
+dist/
+__pycache__/
+*.py[cod]
+.vscode/
+.DS_Store
+.vercel/
+*.log
+OPEN-ME.html
